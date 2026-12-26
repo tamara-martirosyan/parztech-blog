@@ -1,3 +1,4 @@
+import { MusicToggle } from "@/components/ChristmasMusic";
 import { Logo } from "@/components/layout/Logo";
 import { MainNav } from "@/components/layout/MainNav";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -10,6 +11,7 @@ export default function SiteHeader() {
         <Logo />
         <MainNav />
         <div className="flex items-center gap-1">
+          <MusicToggle />
           <ThemeToggle />
           <MobileNav />
         </div>

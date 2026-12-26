@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Armenian, Geist_Mono } from "next/font/google";
 
+import { Snowfall } from "@/components/Snowfall";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="bottom-right" />
+          <Snowfall />
         </ThemeProvider>
       </body>
     </html>

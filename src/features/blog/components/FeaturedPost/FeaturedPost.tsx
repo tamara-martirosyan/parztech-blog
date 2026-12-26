@@ -20,7 +20,7 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
           iconClassName="size-28 md:size-36 right-8 bottom-8"
         />
         <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
-          <div className="flex flex-wrap items-center gap-2">
+          <div data-snow="off" className="flex flex-wrap items-center gap-2">
             <Badge className="gap-1 bg-linear-to-r from-brand-violet to-brand-pink text-white">
               <Sparkles />
               Ընտրված

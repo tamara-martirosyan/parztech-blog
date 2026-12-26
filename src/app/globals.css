@@ -234,3 +234,36 @@ code[data-theme*=" "] span {
   background: transparent !important;
   padding: 0 !important;
 }
+
+/* Snowflake mouse cursor during the snow season (Snowfall adds the class).
+   Links and buttons get a pink-edged flake so they still read as clickable;
+   text fields keep the text cursor and disabled controls keep theirs. */
+html.snow-cursor,
+html.snow-cursor body {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M16.0 16.0L16.0 3.0M16.0 8.8L19.5 5.6M16.0 8.8L12.5 5.6M16.0 16.0L27.3 9.5M22.2 12.4L26.8 13.8M22.2 12.4L23.3 7.8M16.0 16.0L27.3 22.5M22.2 19.6L23.3 24.2M22.2 19.6L26.8 18.2M16.0 16.0L16.0 29.0M16.0 23.1L12.5 26.4M16.0 23.1L19.5 26.4M16.0 16.0L4.7 22.5M9.8 19.6L5.2 18.2M9.8 19.6L8.7 24.2M16.0 16.0L4.7 9.5M9.8 12.4L8.7 7.8M9.8 12.4L5.2 13.8' stroke='%231e3a8a' stroke-width='4.2'/%3E%3Cpath d='M16.0 16.0L16.0 3.0M16.0 8.8L19.5 5.6M16.0 8.8L12.5 5.6M16.0 16.0L27.3 9.5M22.2 12.4L26.8 13.8M22.2 12.4L23.3 7.8M16.0 16.0L27.3 22.5M22.2 19.6L23.3 24.2M22.2 19.6L26.8 18.2M16.0 16.0L16.0 29.0M16.0 23.1L12.5 26.4M16.0 23.1L19.5 26.4M16.0 16.0L4.7 22.5M9.8 19.6L5.2 18.2M9.8 19.6L8.7 24.2M16.0 16.0L4.7 9.5M9.8 12.4L8.7 7.8M9.8 12.4L5.2 13.8' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='16.0' cy='16.0' r='2.2' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E")
+      16 16,
+    auto;
+}
+html.snow-cursor :is(a, button, summary, label, select, [role="button"]) {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M16.0 16.0L16.0 3.0M16.0 8.8L19.5 5.6M16.0 8.8L12.5 5.6M16.0 16.0L27.3 9.5M22.2 12.4L26.8 13.8M22.2 12.4L23.3 7.8M16.0 16.0L27.3 22.5M22.2 19.6L23.3 24.2M22.2 19.6L26.8 18.2M16.0 16.0L16.0 29.0M16.0 23.1L12.5 26.4M16.0 23.1L19.5 26.4M16.0 16.0L4.7 22.5M9.8 19.6L5.2 18.2M9.8 19.6L8.7 24.2M16.0 16.0L4.7 9.5M9.8 12.4L8.7 7.8M9.8 12.4L5.2 13.8' stroke='%23be185d' stroke-width='4.2'/%3E%3Cpath d='M16.0 16.0L16.0 3.0M16.0 8.8L19.5 5.6M16.0 8.8L12.5 5.6M16.0 16.0L27.3 9.5M22.2 12.4L26.8 13.8M22.2 12.4L23.3 7.8M16.0 16.0L27.3 22.5M22.2 19.6L23.3 24.2M22.2 19.6L26.8 18.2M16.0 16.0L16.0 29.0M16.0 23.1L12.5 26.4M16.0 23.1L19.5 26.4M16.0 16.0L4.7 22.5M9.8 19.6L5.2 18.2M9.8 19.6L8.7 24.2M16.0 16.0L4.7 9.5M9.8 12.4L8.7 7.8M9.8 12.4L5.2 13.8' stroke='%23fff1f7' stroke-width='2'/%3E%3Ccircle cx='16.0' cy='16.0' r='2.2' fill='%23fff1f7'/%3E%3C/g%3E%3C/svg%3E")
+      16 16,
+    pointer;
+}
+html.snow-cursor
+  :is(
+    input:not(
+      [type="button"],
+      [type="submit"],
+      [type="checkbox"],
+      [type="radio"]
+    ),
+    textarea,
+    [contenteditable="true"]
+  ) {
+  cursor: text;
+}
+html.snow-cursor :is(button, select, [role="button"]):disabled {
+  cursor: not-allowed;
+}

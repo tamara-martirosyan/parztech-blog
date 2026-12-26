@@ -15,6 +15,8 @@ export default function PostCover({
   return (
     <div
       aria-hidden
+      // Decorative artwork: winter snow shouldn't settle on its glow shapes
+      data-snow="off"
       className={cn(
         "relative isolate overflow-hidden bg-linear-to-br",
         category.gradient,
