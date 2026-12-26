@@ -95,8 +95,8 @@ export default function PartnersPage() {
           </h1>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {siteConfig.name}-ը պատմում է ՍԻ-ի, տեխնոլոգիաների և հայկական IT-ի
-            մասին՝ պարզ հայերենով, ոչ մասնագետների համար։ Եթե ձեր ընկերությունը
-            ուզում է հասնել այս լսարանին, ուրախ կլինեմ համագործակցել։
+            մասին՝ պարզ հայերենով, բոլորի համար։ Եթե ձեր ընկերությունը ուզում է
+            հասնել այս լսարանին, ուրախ կլինեմ համագործակցել։
           </p>
           <a href={partnershipEmailHref} className={emailButtonClass}>
             <Mail />
@@ -133,7 +133,7 @@ export default function PartnersPage() {
                 ParzTech-ը կարդում են հետաքրքրասեր մարդիկ, ովքեր ուզում են
                 հասկանալ տեխնոլոգիաներն ու ՍԻ-ն՝ առանց բարդ տերմինների։
                 ParzTech-ը բոլորի համար է, ովքեր նախընտրում են տեխնոլոգիաների
-                մասին կարդալ հայերեն՝ պարզ ու հասկանալի։
+                մասին կարդալ հայերեն՝ պարզ ու հասկանալի
               </p>
             </CardContent>
           </Card>
@@ -144,7 +144,7 @@ export default function PartnersPage() {
             eyebrow="Ինչ եմ առաջարկում"
             title="Համագործակցության ձևերը"
           />
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             {formats.map((format) => (
               <FeatureCard key={format.title} {...format} />
             ))}
