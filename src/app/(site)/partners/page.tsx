@@ -1,10 +1,8 @@
 import {
-  CalendarDays,
   CheckCircle2,
   Globe,
   Languages,
   Mail,
-  Newspaper,
   PenLine,
   Sparkles,
   Wrench,
@@ -17,6 +15,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
 import { SocialIcon } from "@/features/share/components/SocialIcon";
+import { INSTAGRAM_ICON } from "@/features/share/constants";
 import { pageMetadata } from "@/features/seo/lib/metadata";
 import { TELEGRAM_NETWORK } from "@/features/telegram/constants";
 import { cn } from "@/lib/utils";
@@ -25,23 +24,11 @@ import { routes } from "@/lib/routes";
 export const metadata: Metadata = pageMetadata({
   title: "Համագործակցություն",
   description:
-    "Համագործակցեք ParzTech-ի հետ՝ հովանավորություն, միջոցառումների մեդիա-գործընկերություն, հովանավորված հոդվածներ և հայերեն տեխնոլոգիական տեքստեր։",
+    "Համագործակցեք ParzTech-ի հետ՝ կայքերի պատրաստում, հովանավորված հոդվածներ և հայերեն տեխնոլոգիական տեքստեր։",
   path: routes.partners,
 });
 
 const formats = [
-  {
-    icon: Newspaper,
-    title: "Ուրբաթ օրվա ամփոփման հովանավորություն",
-    text: "Շաբաթվա գլխավոր տեխնոլոգիական նորությունները՝ մեկ ամփոփման մեջ։ Հովանավորը նշվում է ամփոփման մեջ, և ձեր անունը տեսնում են բոլոր ընթերցողները։",
-    tint: "bg-brand-violet/12 text-brand-violet",
-  },
-  {
-    icon: CalendarDays,
-    title: "Միջոցառումների մեդիա-գործընկերություն",
-    text: "Ձեր կոնֆերանսի, հաքաթոնի կամ հանդիպման նախնական հայտարարություն և հետագա լուսաբանում։",
-    tint: "bg-brand-pink/12 text-brand-pink",
-  },
   {
     icon: PenLine,
     title: "Հովանավորված հոդված",
@@ -89,6 +76,11 @@ const emailButtonClass = cn(
   "h-auto min-h-11 max-w-full rounded-full px-5 py-2.5 whitespace-normal shadow-lg shadow-primary/25 [overflow-wrap:anywhere] sm:px-6",
 );
 
+const socialButtonClass = cn(
+  buttonVariants({ variant: "outline", size: "lg" }),
+  "h-11 rounded-full px-6",
+);
+
 export default function PartnersPage() {
   return (
     <div className="relative isolate overflow-x-clip">
@@ -104,44 +96,13 @@ export default function PartnersPage() {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {siteConfig.name}-ը պատմում է ՍԻ-ի, տեխնոլոգիաների և հայկական IT-ի
             մասին՝ պարզ հայերենով, ոչ մասնագետների համար։ Եթե ձեր ընկերությունը
-            կամ միջոցառումը ուզում է հասնել այս լսարանին, ուրախ կլինեմ
-            համագործակցել։
+            ուզում է հասնել այս լսարանին, ուրախ կլինեմ համագործակցել։
           </p>
           <a href={partnershipEmailHref} className={emailButtonClass}>
             <Mail />
             Առաջարկել համագործակցություն
           </a>
         </header>
-
-        <section className="mt-20">
-          <SectionHeading eyebrow="Լսարանը" title="Ովքեր են կարդում" />
-          <Card>
-            <CardContent className="flex gap-4">
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-emerald/15 text-brand-emerald">
-                <Sparkles className="size-5" />
-              </div>
-              <p className="leading-relaxed text-muted-foreground">
-                ParzTech-ի ընթերցողները հետաքրքրասեր մարդիկ են, ովքեր ուզում են
-                հասկանալ տեխնոլոգիաները՝ առանց բարդ տերմինների։ Բլոգը նոր է և
-                արագ աճում է. ամսական ընթերցողների և Telegram բաժանորդների թվերը
-                կհրապարակեմ այստեղ, հենց վիճակագրությունը կուտակվի։
-              </p>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mt-20">
-          <SectionHeading
-            eyebrow="Ինչ եմ առաջարկում"
-            title="Համագործակցության ձևերը"
-            description="Պայմանները՝ պայմանավորվածությամբ։"
-          />
-          <div className="grid gap-6 sm:grid-cols-2">
-            {formats.map((format) => (
-              <FeatureCard key={format.title} {...format} />
-            ))}
-          </div>
-        </section>
 
         <section className="mt-20">
           <SectionHeading
@@ -158,6 +119,35 @@ export default function PartnersPage() {
               <Mail />
               Պատվիրել
             </a>
+          </div>
+        </section>
+
+        <section className="mt-20">
+          <SectionHeading eyebrow="Լսարանը" title="Ովքեր են կարդում" />
+          <Card>
+            <CardContent className="flex gap-4">
+              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-emerald/15 text-brand-emerald">
+                <Sparkles className="size-5" />
+              </div>
+              <p className="leading-relaxed text-muted-foreground">
+                ParzTech-ը կարդում են հետաքրքրասեր մարդիկ, ովքեր ուզում են
+                հասկանալ տեխնոլոգիաներն ու ՍԻ-ն՝ առանց բարդ տերմինների։
+                ParzTech-ը բոլորի համար է, ովքեր նախընտրում են տեխնոլոգիաների
+                մասին կարդալ հայերեն՝ պարզ ու հասկանալի։
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mt-20">
+          <SectionHeading
+            eyebrow="Ինչ եմ առաջարկում"
+            title="Համագործակցության ձևերը"
+          />
+          <div className="grid gap-6 sm:grid-cols-2">
+            {formats.map((format) => (
+              <FeatureCard key={format.title} {...format} />
+            ))}
           </div>
         </section>
 
@@ -204,14 +194,20 @@ export default function PartnersPage() {
                 href={`https://t.me/${telegram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-11 rounded-full px-6",
-                )}
+                className={socialButtonClass}
               >
                 <SocialIcon network={TELEGRAM_NETWORK} />@{telegram}
               </a>
             )}
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={socialButtonClass}
+            >
+              <SocialIcon network={INSTAGRAM_ICON} />
+              Instagram
+            </a>
           </div>
         </section>
       </div>

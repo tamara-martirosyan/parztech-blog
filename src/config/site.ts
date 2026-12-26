@@ -20,8 +20,8 @@ export const siteConfig = {
     { title: "Գլխավոր", href: routes.home },
     { title: "Բլոգ", href: routes.blog },
     { title: "Իմ մասին", href: routes.about },
+    { title: "Համագործակցություն", href: routes.partners },
   ],
-  footerNav: [{ title: "Համագործակցություն", href: routes.partners }],
 } as const;
 
 export const siteTitle = `${siteConfig.name} | ${siteConfig.tagline}`;

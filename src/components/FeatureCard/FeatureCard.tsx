@@ -14,6 +14,7 @@ export default function FeatureCard({
   title,
   text,
   tint,
+  price,
 }: FeatureCardProps) {
   return (
     <Card className="gap-4">
@@ -30,6 +31,7 @@ export default function FeatureCard({
       </CardHeader>
       <CardContent>
         <CardDescription className="leading-relaxed">{text}</CardDescription>
+        {price && <p className="mt-4 font-semibold text-primary">{price}</p>}
       </CardContent>
     </Card>
   );

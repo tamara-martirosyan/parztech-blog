@@ -6,4 +6,6 @@ export type FeatureCardProps = {
   text: string;
   /** Background and text color classes for the icon tile */
   tint: string;
+  /** Starting price, shown under the text */
+  price?: string;
 };
