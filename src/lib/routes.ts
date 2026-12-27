@@ -12,6 +12,7 @@ export const routes = {
   postOgImage: (slug: string) => `/blog/${slug}/og.png`,
   category: (slug: string) => `/blog/?category=${slug}`,
   installsApi: "/api/installs/",
+  pushApi: "/api/push/",
   admin: "/admin/",
   adminLogin: "/admin/login/",
   adminNewPost: "/admin/posts/new/",

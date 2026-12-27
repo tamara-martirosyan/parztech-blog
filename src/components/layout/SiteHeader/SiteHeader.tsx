@@ -3,6 +3,8 @@ import { Logo } from "@/components/layout/Logo";
 import { MainNav } from "@/components/layout/MainNav";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { PushToggle } from "@/features/push/components/PushToggle";
+import { vapidKeys } from "@/features/push/lib/vapid";
 
 export default function SiteHeader() {
   return (
@@ -12,6 +14,7 @@ export default function SiteHeader() {
         <MainNav />
         <div className="flex items-center gap-1">
           <MusicToggle />
+          {vapidKeys && <PushToggle publicKey={vapidKeys.publicKey} />}
           <ThemeToggle />
           <MobileNav />
         </div>

@@ -3,17 +3,10 @@
 import { useEffect } from "react";
 
 import type { InstallPlatform } from "@/db/schema";
+import { isInstalledApp } from "@/lib/installed-app";
 import { routes } from "@/lib/routes";
 
 const LAST_REPORT_KEY = "pt_app_open";
-
-function isInstalledApp() {
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    // Older iOS versions only expose this non-standard flag
-    ("standalone" in navigator && navigator.standalone === true)
-  );
-}
 
 function getPlatform(): InstallPlatform {
   const { userAgent, maxTouchPoints } = navigator;

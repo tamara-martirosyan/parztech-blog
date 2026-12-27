@@ -89,3 +89,15 @@ export const installs = sqliteTable("installs", {
     .notNull()
     .$defaultFn(() => new Date()),
 });
+
+/** One row per device that asked for notifications about new articles */
+export const pushSubscriptions = sqliteTable("push_subscriptions", {
+  /** Address at the browser's push service; unique per device */
+  endpoint: text().primaryKey(),
+  /** Device keys used to encrypt messages */
+  p256dh: text().notNull(),
+  auth: text().notNull(),
+  createdAt: integer({ mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});

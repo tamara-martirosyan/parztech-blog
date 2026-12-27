@@ -77,6 +77,14 @@ Telegram: set `TELEGRAM_CHANNEL` (channel username) to show "Join" links, and
 `TELEGRAM_BOT_TOKEN` (a bot that is an admin of the channel) to post each new
 article to the channel on its first publish (skipped in local development).
 
+Push notifications: set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (generate them
+once with `npx web-push generate-vapid-keys`, then never change them: new keys
+disconnect existing subscribers). The installed app then shows a bell in the
+header and offers notifications once, on first open. Subscribers are notified on
+an article's first publish, and the app icon shows how many articles came out
+since the app was last opened (Android shows its own mark instead of our number).
+Skipped in local development.
+
 ## SEO
 
 - `/sitemap.xml`, `/robots.txt` and `/rss.xml` are generated from published posts

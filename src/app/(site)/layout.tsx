@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { InstallTracker } from "@/features/installs/components/InstallTracker";
+import { AppBadgeReset } from "@/features/push/components/AppBadgeReset";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,6 +16,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <Analytics />
       <ServiceWorkerRegistrar />
       <InstallTracker />
+      <AppBadgeReset />
     </>
   );
 }

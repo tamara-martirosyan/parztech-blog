@@ -2,6 +2,9 @@
 const CACHE_VERSION = "v1";
 const PAGES_CACHE = `pages-${CACHE_VERSION}`;
 const ASSETS_CACHE = `assets-${CACHE_VERSION}`;
+// Survives version bumps: holds the number shown on the app icon
+const BADGE_CACHE = "badge";
+const BADGE_COUNT_KEY = "/badge-count";
 const OFFLINE_URL = "/offline/"; // routes.offline
 
 // Private pages and live data must always come from the server
@@ -17,7 +20,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const currentCaches = [PAGES_CACHE, ASSETS_CACHE];
+  const currentCaches = [PAGES_CACHE, ASSETS_CACHE, BADGE_CACHE];
   event.waitUntil(
     caches
       .keys()
@@ -106,4 +109,59 @@ async function staleWhileRevalidate(event) {
   // only means it stays as is; waitUntil keeps the worker alive meanwhile
   event.waitUntil(refresh);
   return cached;
+}
+
+// Sent by notifySubscribers() when an article is published
+self.addEventListener("push", (event) => {
+  const { title, body, url } = event.data.json();
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(title, {
+        body,
+        icon: "/icon-192.png",
+        tag: url,
+        data: { url },
+      }),
+      countNewArticle(),
+    ]),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(event.notification.data.url));
+});
+
+// Sent by AppBadgeReset whenever the reader opens the site
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "site-opened") event.waitUntil(clearBadge());
+});
+
+/** Adds one to the number on the app icon, unless the site is open right now */
+async function countNewArticle() {
+  const windows = await self.clients.matchAll({
+    type: "window",
+    includeUncontrolled: true,
+  });
+  if (windows.some((client) => client.visibilityState === "visible")) return;
+
+  // The lock keeps two simultaneous pushes from being counted as one
+  await navigator.locks.request(BADGE_CACHE, async () => {
+    const cache = await caches.open(BADGE_CACHE);
+    const saved = await cache.match(BADGE_COUNT_KEY);
+    const count = (saved ? Number(await saved.text()) : 0) + 1;
+    await cache.put(BADGE_COUNT_KEY, new Response(String(count)));
+    // Missing on Android, which marks the icon by itself while a notification
+    // is waiting
+    await navigator.setAppBadge?.(count);
+  });
+}
+
+function clearBadge() {
+  return navigator.locks.request(BADGE_CACHE, async () => {
+    await caches.delete(BADGE_CACHE);
+    await navigator.clearAppBadge?.();
+    const notifications = await self.registration.getNotifications();
+    notifications.forEach((notification) => notification.close());
+  });
 }

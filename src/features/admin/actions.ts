@@ -2,6 +2,7 @@
 
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { db } from "@/db";
@@ -17,6 +18,7 @@ import { SLUG_PATTERN } from "@/features/admin/lib/slug";
 import { requireAdmin } from "@/features/auth/require-admin";
 import { categories } from "@/features/blog/config/categories";
 import { renderMarkdown } from "@/features/blog/lib/markdown";
+import { notifySubscribers } from "@/features/push/lib/notify";
 import { announcePost } from "@/features/telegram/lib/announce";
 import { routes } from "@/lib/routes";
 
@@ -113,6 +115,9 @@ export async function savePost(input: PostInput): Promise<SaveResult> {
     if (!row) return { ok: false, error: "Հոդվածը չի գտնվել" };
 
     refreshSite();
+
+    // Sent in the background, so many subscribers don't slow down saving
+    if (isFirstPublish) after(() => notifySubscribers(row));
 
     const announcement = isFirstPublish ? await announcePost(row) : "skipped";
     return {
