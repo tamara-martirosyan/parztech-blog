@@ -5,9 +5,9 @@ import { z } from "zod";
 
 import { db } from "@/db";
 import { reactions, reactionTypes } from "@/db/schema";
+import { getOrCreateVisitorHash } from "@/lib/visitor";
 
 import { getReactionSummary, isPublishedPost } from "./lib/queries";
-import { getOrCreateVisitorHash } from "./lib/visitor";
 import type { ReactionSummary } from "./types";
 
 const input = z.object({

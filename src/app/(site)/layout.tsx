@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
+import { InstallTracker } from "@/features/installs/components/InstallTracker";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       {/* Only public pages are tracked, so admin visits don't skew the numbers */}
       <Analytics />
       <ServiceWorkerRegistrar />
+      <InstallTracker />
     </>
   );
 }

@@ -15,6 +15,13 @@
       "when": 1791231144078,
       "tag": "0001_reactions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798359144736,
+      "tag": "0002_installs",
+      "breakpoints": true
     }
   ]
 }

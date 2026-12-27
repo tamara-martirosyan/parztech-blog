@@ -2,6 +2,8 @@ import { ExternalLink, FileText, PenLine, Plus } from "lucide-react";
 import Link from "next/link";
 
 import { getAllPostsForAdmin } from "@/features/admin/queries";
+import { InstallsCard } from "@/features/installs/components/InstallsCard";
+import { getInstallStats } from "@/features/installs/lib/queries";
 import { StatusBadge } from "@/features/admin/components/StatusBadge";
 import { DeletePostButton } from "@/features/admin/components/DeletePostButton";
 import { CategoryBadge } from "@/features/blog/components/CategoryBadge";
@@ -22,7 +24,10 @@ import { routes } from "@/lib/routes";
 
 export default async function AdminPage() {
   await requireAdmin();
-  const rows = await getAllPostsForAdmin();
+  const [rows, installStats] = await Promise.all([
+    getAllPostsForAdmin(),
+    getInstallStats(),
+  ]);
   const published = rows.filter((p) => p.status === "published").length;
 
   const stats = [
@@ -60,6 +65,8 @@ export default async function AdminPage() {
           </Card>
         ))}
       </div>
+
+      <InstallsCard stats={installStats} />
 
       {rows.length === 0 ? (
         <Card className="items-center gap-4 py-16 text-center">

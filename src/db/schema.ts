@@ -73,3 +73,19 @@ export const reactions = sqliteTable(
     index("reactions_post_idx").on(t.postId),
   ],
 );
+
+export const installPlatforms = ["android", "ios", "desktop"] as const;
+export type InstallPlatform = (typeof installPlatforms)[number];
+
+/** One row per device that has opened the site as an installed app */
+export const installs = sqliteTable("installs", {
+  /** SHA-256 of the anonymous visitor cookie; the raw cookie is never stored */
+  visitorHash: text().primaryKey(),
+  platform: text({ enum: installPlatforms }).notNull(),
+  firstOpenedAt: integer({ mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  lastOpenedAt: integer({ mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});

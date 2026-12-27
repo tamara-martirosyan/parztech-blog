@@ -1,5 +1,5 @@
 import { getReactionSummary } from "@/features/reactions/lib/queries";
-import { getVisitorHash } from "@/features/reactions/lib/visitor";
+import { getVisitorHash } from "@/lib/visitor";
 
 // Counts change often and depend on the visitor's cookie, so this stays dynamic
 // while the post page itself remains prerendered.
