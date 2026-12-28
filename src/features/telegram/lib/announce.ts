@@ -1,5 +1,6 @@
 import "server-only";
 
+import { escapeHtml } from "@/lib/escape";
 import { routes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -9,13 +10,6 @@ import { telegramChannel } from "./channel";
 const REQUEST_TIMEOUT_MS = 8000;
 
 export type AnnounceResult = "sent" | "skipped" | "failed";
-
-function escapeHtml(text: string) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
 
 /** Posts a new article to the Telegram channel; skipped when not configured */
 export async function announcePost(post: {

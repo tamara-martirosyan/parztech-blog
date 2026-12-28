@@ -13,6 +13,7 @@ export const routes = {
   category: (slug: string) => `/blog/?category=${slug}`,
   installsApi: "/api/installs/",
   pushApi: "/api/push/",
+  reactionsApi: (postId: string) => `/api/reactions/${postId}/`,
   admin: "/admin/",
   adminLogin: "/admin/login/",
   adminNewPost: "/admin/posts/new/",

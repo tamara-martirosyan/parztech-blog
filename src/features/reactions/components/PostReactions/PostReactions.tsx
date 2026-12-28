@@ -8,6 +8,7 @@ import type { ReactionType } from "@/db/schema";
 import { toggleReaction } from "@/features/reactions/actions";
 import { REACTIONS } from "@/features/reactions/constants";
 import type { ReactionSummary } from "@/features/reactions/types";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 import type { PostReactionsProps } from "./types";
@@ -24,7 +25,7 @@ export default function PostReactions({ postId }: PostReactionsProps) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/reactions/${postId}`, { signal: controller.signal })
+    fetch(routes.reactionsApi(postId), { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`Reactions request failed: ${res.status}`);
         return res.json() as Promise<ReactionSummary>;

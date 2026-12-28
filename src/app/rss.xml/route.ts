@@ -1,20 +1,12 @@
 import { siteConfig } from "@/config/site";
 import { getCategory } from "@/features/blog/config/categories";
 import { getPublishedPosts } from "@/features/blog/lib/queries";
+import { escapeXml } from "@/lib/escape";
 import { absoluteUrl } from "@/lib/site-url";
 import { routes } from "@/lib/routes";
 
 // Built once and refreshed when a post is published (see admin actions)
 export const dynamic = "force-static";
-
-function escapeXml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 export async function GET() {
   const posts = await getPublishedPosts();

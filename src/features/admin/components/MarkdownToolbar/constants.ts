@@ -13,6 +13,20 @@ import {
 
 import type { MarkdownEdit, ToolbarTool } from "./types";
 
+const BOLD: MarkdownEdit = {
+  kind: "wrap",
+  before: "**",
+  after: "**",
+  placeholder: "թավ տեքստ",
+};
+const ITALIC: MarkdownEdit = {
+  kind: "wrap",
+  before: "_",
+  after: "_",
+  placeholder: "շեղ տեքստ",
+};
+const LINK: MarkdownEdit = { kind: "link", placeholder: "հղման տեքստ" };
+
 export const TOOLBAR_TOOLS: ToolbarTool[] = [
   { icon: Heading2, label: "Վերնագիր", edit: { kind: "line", prefix: "## " } },
   {
@@ -23,17 +37,17 @@ export const TOOLBAR_TOOLS: ToolbarTool[] = [
   {
     icon: Bold,
     label: "Թավ (⌘B)",
-    edit: { kind: "wrap", before: "**", after: "**", placeholder: "թավ տեքստ" },
+    edit: BOLD,
   },
   {
     icon: Italic,
     label: "Շեղ (⌘I)",
-    edit: { kind: "wrap", before: "_", after: "_", placeholder: "շեղ տեքստ" },
+    edit: ITALIC,
   },
   {
     icon: Link2,
     label: "Հղում (⌘K)",
-    edit: { kind: "link", placeholder: "հղման տեքստ" },
+    edit: LINK,
   },
   { icon: List, label: "Ցուցակ", edit: { kind: "line", prefix: "- " } },
   {
@@ -61,7 +75,7 @@ export const TOOLBAR_TOOLS: ToolbarTool[] = [
 
 /** ⌘/Ctrl + key shortcuts inside the editor */
 export const SHORTCUTS: Record<string, MarkdownEdit> = {
-  b: TOOLBAR_TOOLS[2].edit,
-  i: TOOLBAR_TOOLS[3].edit,
-  k: TOOLBAR_TOOLS[4].edit,
+  b: BOLD,
+  i: ITALIC,
+  k: LINK,
 };

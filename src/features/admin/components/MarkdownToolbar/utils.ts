@@ -59,7 +59,7 @@ export function applyEdit(
       selEnd = selStart + text.length;
     }
   } else {
-    const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+    const lineStart = value.slice(0, start).lastIndexOf("\n") + 1;
     next = value.slice(0, lineStart) + edit.prefix + value.slice(lineStart);
     selStart = start + edit.prefix.length;
     selEnd = end + edit.prefix.length;

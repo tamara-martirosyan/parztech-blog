@@ -12,7 +12,7 @@ export default function TagsInput({ id, value, onChange }: TagsInputProps) {
   const [draft, setDraft] = useState("");
 
   function addTag(raw: string) {
-    const tag = raw.trim().replace(/^#/, "");
+    const tag = raw.trim().replace(/^#\s*/, "");
     if (tag && !value.includes(tag) && value.length < MAX_TAGS) {
       onChange([...value, tag]);
     }

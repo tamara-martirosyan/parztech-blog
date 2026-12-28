@@ -60,14 +60,12 @@ export default function PostEditor({ initial }: PostEditorProps) {
   const router = useRouter();
   const [post, setPost] = useState<EditorPost>(initial ?? EMPTY_POST);
   const [saved, setSaved] = useState(JSON.stringify(initial ?? EMPTY_POST));
-  // Existing posts keep their URL unless edited by hand (changing it breaks shared links)
   const [slugTouched, setSlugTouched] = useState(Boolean(initial));
   const [tab, setTab] = useState<EditorTab>("write");
   const [previewHtml, setPreviewHtml] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
   const [previewing, startPreview] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  // Ignores preview responses that arrive after a newer preview was requested
   const previewRequestRef = useRef(0);
 
   const dirty = JSON.stringify(post) !== saved;
@@ -86,7 +84,7 @@ export default function PostEditor({ initial }: PostEditorProps) {
     setPost((p) => ({
       ...p,
       title,
-      slug: slugTouched ? p.slug : slugify(title),
+      slug: slugTouched || saving ? p.slug : slugify(title),
     }));
   }
 
@@ -102,7 +100,6 @@ export default function PostEditor({ initial }: PostEditorProps) {
           toast.error(result.error);
           return;
         }
-        // Only merge server-assigned fields: edits made while saving must survive
         setPost((current) => ({
           ...current,
           id: result.id,
@@ -121,8 +118,8 @@ export default function PostEditor({ initial }: PostEditorProps) {
             "Հոդվածը հրապարակված է, բայց Telegram ալիքում չհաջողվեց կիսվել։ Կիսվիր ձեռքով։",
           );
         }
-        if (submitted.id) router.refresh();
-        else router.replace(routes.adminEditPost(result.id));
+        setSlugTouched(true);
+        if (initial) router.refresh();
       } catch (error) {
         console.error(error);
         toast.error("Չհաջողվեց պահպանել։ Ստուգիր կապը և փորձիր կրկին։");
@@ -141,13 +138,13 @@ export default function PostEditor({ initial }: PostEditorProps) {
         if (request === previewRequestRef.current) setPreviewHtml(html);
       } catch (error) {
         console.error(error);
+        if (request !== previewRequestRef.current) return;
         toast.error("Չհաջողվեց բեռնել նախադիտումը");
         setTab("write");
       }
     });
   }
 
-  // ⌘S / Ctrl+S saves without changing the publish state
   const onSaveShortcut = useEffectEvent(() => save(post.status));
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -160,7 +157,11 @@ export default function PostEditor({ initial }: PostEditorProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Warn before leaving with unsaved changes
+  const createdId = initial ? undefined : post.id;
+  useEffect(() => {
+    if (createdId && !dirty) router.replace(routes.adminEditPost(createdId));
+  }, [createdId, dirty, router]);
+
   useEffect(() => {
     if (!dirty) return;
     const onBeforeUnload = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -170,7 +171,6 @@ export default function PostEditor({ initial }: PostEditorProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Action bar */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link
@@ -189,50 +189,26 @@ export default function PostEditor({ initial }: PostEditorProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          {isPublished ? (
-            <>
-              <Button
-                variant="outline"
-                className="rounded-full"
-                disabled={saving}
-                onClick={() => save("draft")}
-              >
-                Հանել հրապարակումից
-              </Button>
-              <Button
-                className="rounded-full shadow-lg shadow-primary/25"
-                disabled={saving || !dirty}
-                onClick={() => save("published")}
-              >
-                {saving ? <Loader2 className="animate-spin" /> : <Send />}
-                Թարմացնել
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="outline"
-                className="rounded-full"
-                disabled={saving}
-                onClick={() => save("draft")}
-              >
-                Պահպանել սևագիրը
-              </Button>
-              <Button
-                className="rounded-full shadow-lg shadow-primary/25"
-                disabled={saving}
-                onClick={() => save("published")}
-              >
-                {saving ? <Loader2 className="animate-spin" /> : <Send />}
-                Հրապարակել
-              </Button>
-            </>
-          )}
+          <Button
+            variant="outline"
+            className="rounded-full"
+            disabled={saving}
+            onClick={() => save("draft")}
+          >
+            {isPublished ? "Հանել հրապարակումից" : "Պահպանել սևագիրը"}
+          </Button>
+          <Button
+            className="rounded-full shadow-lg shadow-primary/25"
+            disabled={saving || (isPublished && !dirty)}
+            onClick={() => save("published")}
+          >
+            {saving ? <Loader2 className="animate-spin" /> : <Send />}
+            {isPublished ? "Թարմացնել" : "Հրապարակել"}
+          </Button>
         </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
-        {/* Writing area */}
         <div className="min-w-0 space-y-4">
           <Textarea
             value={post.title}
@@ -324,7 +300,6 @@ export default function PostEditor({ initial }: PostEditorProps) {
           </Card>
         </div>
 
-        {/* Settings */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <Card className="gap-5 px-5">
             <p className="font-semibold">Կարգավորումներ</p>
@@ -348,7 +323,7 @@ export default function PostEditor({ initial }: PostEditorProps) {
                   className="border-none bg-transparent! pl-0.5 shadow-none focus-visible:ring-0"
                 />
               </div>
-              {isPublished && slugTouched && initial?.slug !== post.slug && (
+              {isPublished && initial && initial.slug !== post.slug && (
                 <p className="text-xs text-brand-apricot">
                   Հասցեն փոխելիս հին հղումները չեն աշխատի։
                 </p>

@@ -70,6 +70,11 @@ Set these environment variables in Vercel: `TURSO_DATABASE_URL`,
 `TURSO_AUTH_TOKEN`, `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`,
 `ADMIN_GITHUB_LOGINS`. The build runs database migrations automatically.
 
+Hidden admin: set `ADMIN_ACCESS_KEY` (generate it with `openssl rand -hex 24`) and
+`/admin` shows the regular 404 page to everyone. To unlock it, open
+`/admin/login/?key=<ADMIN_ACCESS_KEY>` once in each browser you use, then log in
+with GitHub as usual. Changing the key locks every browser out again.
+
 Optional: `GOOGLE_SITE_VERIFICATION` (Search Console HTML-tag code) and
 `NEXT_PUBLIC_SITE_URL` (overrides the default `https://www.parztech.am`).
 
